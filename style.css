@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&family=Outfit:wght@100..900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -21,7 +23,7 @@ img {
 section {
     position: relative;
     width: 100vw;
-    height: 100vw;
+    height: 100vh;
     overflow: hidden;
 
 }
@@ -38,9 +40,9 @@ section {
 
 .intro h1,
 .outro h1 {
-    font-family: "GR NORCH";
+    font-family: "Syne", sans-serif;
     font-size: 5vw;
-    font-weight: lighter;
+    font-weight: 800;
     text-transform: uppercase;
 
 }
@@ -63,7 +65,7 @@ canvas {
 
 }
 
-#letter-canavas {
+#letters-canvas {
     z-index: 1;
 
 }
@@ -81,9 +83,9 @@ canvas {
 
 .letter{
     position: absolute;
-    font-family: "Bigger" , sans-serif;
+    font-family: "Syne", sans-serif;
     font-size: 14rem;
-    font-weight: bold;
+    font-weight: 800;
     color: #f40c3f;
     z-index: 2;
     transform-origin: center;
@@ -123,13 +125,13 @@ canvas {
 }
 
 .card-copy{
-    height: 12px;
+    width: 100%;
     display: flex;
     justify-content: space-between;
-    align-self: center;
+    align-items: center;
     padding: 0 4px;
     text-transform: uppercase;
-    font-family: "Akkurat Mono";
+    font-family: "Space Mono", monospace;
     font-size: 12px;
     color: #f40c3f;
 

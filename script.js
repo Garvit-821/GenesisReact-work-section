@@ -100,10 +100,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const paths = [
-    createTextAnimationPath(10, 2),
-    createTextAnimationPath(3.5, 1),
-    createTextAnimationPath(-3.5, 1),
-    createTextAnimationPath(-10, 2),
+    createTextAnimationPath(7.5, 1.5),
+    createTextAnimationPath(2.5, 0.8),
+    createTextAnimationPath(-2.5, 0.8),
+    createTextAnimationPath(-7.5, 1.5),
   ];
 
   paths.forEach(line => lettersScene.add(line));
@@ -144,21 +144,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const updateLetterPositions = () => {
     lettersPositions.forEach((position, element) => {
-      position.current.x = lerp(position.current.x, position.target.x, 0.07);
-      position.current.y = lerp(position.current.y, position.target.y, 0.07);
+      const dx = position.target.x - position.current.x;
+      const dy = position.target.y - position.current.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      // If the target jumped across the screen (wrap-around), jump instantly
+      if (distance > window.innerWidth * 0.5) {
+        position.current.x = position.target.x;
+        position.current.y = position.target.y;
+      } else {
+        position.current.x = lerp(position.current.x, position.target.x, 0.07);
+        position.current.y = lerp(position.current.y, position.target.y, 0.07);
+      }
       
       element.style.transform = `translate(-50%, -50%) translate3d(${position.current.x}px, ${position.current.y}px, 0)`;
     });
   };
 
-  const updateCardsPosition = (scrollProgress) => {
-    const targetX = -moveDistance * scrollProgress;
-    currentXPosition = lerp(currentXPosition, targetX, 0.07);
+  let targetXPosition = 0;
+  const updateCardsTarget = (scrollProgress) => {
+    targetXPosition = -moveDistance * scrollProgress;
+  };
+
+  const updateCardsPosition = () => {
+    currentXPosition = lerp(currentXPosition, targetXPosition, 0.07);
     gsap.set(cardsContainer, { x: currentXPosition });
   };
 
   const animate = () => {
     updateLetterPositions();
+    updateCardsPosition();
     lettersRenderer.render(lettersScene, lettersCamera);
     requestAnimationFrame(animate);
   };
@@ -167,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
   resizeGridCanvas();
   drawGrid(0);
 
-  ScrollTrigger.create({
+  const workTrigger = ScrollTrigger.create({
     trigger: ".work",
     start: "top top",
     end: "+=700%",
@@ -175,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scrub: 1,
     onUpdate: (self) => {
       updateTargetPositions(self.progress);
-      updateCardsPosition(self.progress);
+      updateCardsTarget(self.progress);
       drawGrid(self.progress);
     },
   });
@@ -184,13 +199,14 @@ document.addEventListener("DOMContentLoaded", () => {
   animate();
 
   window.addEventListener("resize", () => {
+    const progress = workTrigger ? workTrigger.progress : 0;
     resizeGridCanvas();
-    drawGrid(ScrollTrigger.getAll()[0]?.progress || 0);
+    drawGrid(progress);
     
     lettersCamera.aspect = window.innerWidth / window.innerHeight;
     lettersCamera.updateProjectionMatrix();
     lettersRenderer.setSize(window.innerWidth, window.innerHeight);
     
-    updateTargetPositions(ScrollTrigger.getAll()[0]?.progress || 0);
+    updateTargetPositions(progress);
   });
 });
