@@ -1,13 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const workSection = document.querySelector(".work");
+  const textContainer = document.querySelector(".text-container");
+  const cardsContainer = document.querySelector(".cards");
+
+  // Guard against missing DOM elements
+  if (!workSection || !textContainer || !cardsContainer) return;
+
   const lenis = new Lenis();
 
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  const workSection = document.querySelector(".work");
-  const textContainer = document.querySelector(".text-container");
-  const cardsContainer = document.querySelector(".cards");
   const moveDistance = window.innerWidth * 5;
   let currentXPosition = 0;
 
