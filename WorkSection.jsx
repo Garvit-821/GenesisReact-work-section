@@ -18,7 +18,7 @@ const defaultCards = [
   { id: "Card ID", title: "Card title", img: "./assets/img1.jpeg" },
 ];
 
-export default function WorkSection({ cards = defaultCards }) {
+export default function WorkSection({ cards = defaultCards, themeColor = "#f40c3f" }) {
   const workSectionRef = useRef(null);
   const textContainerRef = useRef(null);
   const cardsContainerRef = useRef(null);
@@ -67,7 +67,7 @@ export default function WorkSection({ cards = defaultCards }) {
       gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
       gridCtx.fillStyle = "black";
       gridCtx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-      gridCtx.fillStyle = "#f40c3f";
+      gridCtx.fillStyle = themeColor;
 
       const dotSize = 1;
       const spacing = 30;
